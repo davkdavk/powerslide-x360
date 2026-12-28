@@ -24,7 +24,7 @@ Nothing else from the game is needed.
 
 ## Installing
 
-1. Download the zip from [Releases](../../releases) and unzip it. It makes a folder `Powerslide`.
+1. Download **[Powerslide-Xbox360-test3.zip](https://github.com/davkdavk/powerslide-x360/raw/main/download/Powerslide-Xbox360-test3.zip)** and unzip it. It makes a folder `Powerslide`.
 2. Install the PC game and open its folder. GOG: usually `C:\GOG Games\Powerslide`. Steam: right click the game, **Manage**, **Browse local files**.
 3. Copy the three files into the `Powerslide` folder, beside `default.xex`:
 
