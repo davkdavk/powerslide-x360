@@ -1,64 +1,71 @@
-# Powerslide Remake Wii
+# Powerslide for the Xbox 360
 
-An unofficial Nintendo Wii port of [Powerslide Remake](https://github.com/dm999/powerslideremake) by dm999, an open
-source remake of *Powerslide* (Ratbag, 1998). It runs as homebrew on a Wii and in the Dolphin emulator.
+An unofficial Xbox 360 port of [Powerslide Remake](https://github.com/dm999/powerslideremake) by dm999, an open source remake of *Powerslide* (Ratbag, 1998). For consoles that run unsigned programs (**RGH or JTAG**). It does not run on an unmodified console.
 
-- All 12 tracks, up to 11 opponents with the original's neural network AI and physics
-- Single race, championship with unlocks, time trial with a ghost, best laps
-- The track's own lighting and fog, car shadows, dust, moving suspension, sound
+- All 12 tracks, computer opponents with the original's AI and physics
+- Single race, championship, time trial with a ghost
+- Online races, up to 12 cars, consoles and PCs together
+- 720p or 1080p, antialiasing, real car shadows
 
-**You need the PC game.** No game files are included here or in the releases.
+## You need to own the PC game
 
-## Playing on a Wii
+**No game files are included, here or in the download.** Buy Powerslide for PC and copy three files from it:
 
-1. Unzip the release onto the SD card. It adds `apps/powerslide`.
-2. Copy `data.pf`, `store.pf` and `gameshell.pf` from your copy of Powerslide into a folder named `powerslide` on the
-   SD card.
-3. Start it from the Homebrew Channel.
+- [GOG](https://www.gog.com/game/powerslide)
+- [Steam](https://store.steampowered.com/app/675970/Powerslide)
 
-```
-sd:/apps/powerslide/boot.dol
-sd:/powerslide/data.pf
-sd:/powerslide/store.pf
-sd:/powerslide/gameshell.pf
-```
+| File to copy | About |
+|---|---|
+| `data.pf` | 160 MB |
+| `gameshell.pf` | 100 MB |
+| `store.pf` | 0.2 MB |
 
-Settings, championship progress, ghosts and `debug.log` are kept in `sd:/powerslide`.
+Nothing else from the game is needed.
 
-## Playing in Dolphin
+## Installing
 
-Put the same files in a folder on the computer. In Config > Wii, tick *Insert SD Card*, set that folder as the *SD Sync
-Folder* and convert it to an SD card file. Then open `boot.dol`.
+1. Download the zip from [Releases](../../releases) and unzip it. It makes a folder `Powerslide`.
+2. Install the PC game and open its folder. GOG: usually `C:\GOG Games\Powerslide`. Steam: right click the game, **Manage**, **Browse local files**.
+3. Copy the three files into the `Powerslide` folder, beside `default.xex`:
+
+   ```
+   Powerslide\default.xex
+   Powerslide\powerslide-1080.xex
+   Powerslide\data.pf
+   Powerslide\gameshell.pf
+   Powerslide\store.pf
+   ```
+4. Copy the whole folder to the console's hard disk or a USB drive.
+5. Start `default.xex` for 720p, or `powerslide-1080.xex` for 1080p (set the console to 1080p in its own settings first).
 
 ## Controls
 
-| | Steer | Accelerate | Brake | Pause |
-|---|---|---|---|---|
-| Wii Remote + Nunchuk | stick | Z | C | + or Home |
-| Wii Remote sideways | D-pad | 2 | 1 | + or Home |
-| Classic Controller | left stick | A | B | + |
-| GameCube pad | left stick | A | B | Start |
+| | |
+|---|---|
+| Left stick, D-pad | Steer |
+| Right trigger, A | Accelerate |
+| Left trigger, X | Brake, reverse |
+| RB / LB | Gear up / down, with manual gears |
+| Start | Pause |
 
-Menus: the stick or D-pad moves, A or 2 picks, B or 1 goes back.
+In menus A picks and B goes back.
 
-## Building
+## Online races
 
-Install [devkitPro](https://devkitpro.org) with devkitPPC, libogc and libfat, then:
+These need [the server](server) running on a small Linux machine, at home or on the internet. The game finds one on the home network by itself. For any other, type its address in SERVER.
 
-```
-make
-```
+## If something goes wrong
 
-The program is `wii_build/powerslide.dol`. `ROADMAP.md` lists what works, what is planned and the test switches.
+Open an issue with `default.log` or `powerslide-1080.log` from the `Powerslide` folder. If car shadows look wrong or the game is slow, set CAR SHADOWS to Simple in the race menu.
 
-`wii_baker.py` can unpack the `.pf` files into `powerslide/wii_data` for looking at or changing single files. If that
-folder is there, the game uses it in place of the `.pf` files.
+## Source
+
+[`x360`](x360) holds what is made for this console and how to build it, with [xsdk](https://github.com/xenosworks/xsdk). No Microsoft SDK is used. The game itself is in `orig_src` and `wii_stubs`, shared with the [Wii version](https://github.com/davkdavk/powerslide-wii).
 
 ## Credits and licences
 
 - Powerslide Remake: Dmitry Polubotko (dm999), MIT licence, see `LICENSE`
-- Wii port: davkdavk, with Claude
+- Xbox 360 port: davkdavk, with Claude
 - Fonts: Anton and Barlow Condensed, SIL Open Font License, see `licenses/`
-- Uses SimpleIni, libogc, libfat, wiiuse and ASND
 
 Powerslide belongs to its owners. This project is not connected with or endorsed by them.

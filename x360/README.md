@@ -4,7 +4,7 @@ For consoles that run unsigned programs (RGH or JTAG). The game is the same code
 
 ## Playing
 
-Download it from the [releases](https://github.com/davkdavk/powerslide-wii/releases). **You need the PC game**, from [GOG](https://www.gog.com/game/powerslide) or [Steam](https://store.steampowered.com/app/675970/Powerslide). No game files are included.
+Download it from the [releases](https://github.com/davkdavk/powerslide-x360/releases). **You need the PC game**, from [GOG](https://www.gog.com/game/powerslide) or [Steam](https://store.steampowered.com/app/675970/Powerslide). No game files are included.
 
 1. Install the PC game and open its folder (GOG: usually `C:\GOG Games\Powerslide`; Steam: right click, Manage, Browse local files).
 2. Copy `data.pf`, `gameshell.pf` and `store.pf` from there into the unzipped `Powerslide` folder, beside `default.xex`. Nothing else is needed.
